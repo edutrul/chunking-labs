@@ -55,7 +55,7 @@ directly on three short sentences.
 - **Check.** Compare both runs. Each chunk must end at a sentence boundary, fit the
   limit for this sample, and contribute its text in the original order.
 
-### 3. Paragraph-based Chunking
+### 3. Paragraph-based Chunking (no Chonkie)
 
 [03_paragraph_chunking.py](03_paragraph_chunking.py) uses plain Python on three
 two-line paragraphs.
@@ -88,7 +88,7 @@ breaks first and use finer breaks when a piece is too long.
 - **Check.** Each run checks the size limit and reconstructs the original text.
   Use the printed text to see which boundaries changed.
 
-### 6. Document Structure-based Chunking
+### 6. Document Structure-based Chunking (no Chonkie)
 
 [06_document_structure_chunking.py](06_document_structure_chunking.py) uses plain
 Python on a small Markdown document with two `##` headings.
@@ -172,7 +172,7 @@ context. Chonkie averages the token vectors that belong to each chunk.
   For your comparison, verify that both vectors have the same shape and check
   whether their values differ. [Late Chunker](https://docs.chonkie.ai/oss/chunkers/late-chunker)
 
-### 12. Proposition-based Chunking
+### 12. Proposition-based Chunking (no Chonkie)
 
 [12_proposition_chunking.py](12_proposition_chunking.py) uses custom Python to store
 standalone facts from two sentences. You write the facts by hand in this lab.
