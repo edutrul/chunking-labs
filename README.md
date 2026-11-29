@@ -7,8 +7,10 @@ make a prediction, then try the task. Lines marked `TODO` are yours to complete.
 ## PDF reference
 
 [Chunking for RAG with Chonkie](docs/chunking-for-rag-with-chonkie.pdf) follows a
-library question through retrieval and includes a four-line Chonkie example,
-a retrieval checklist, and a reference to all 12 techniques.
+library question through retrieval. It includes a four-line Chonkie example, four
+chunkers compared on the same text, the settings that matter, a retrieval checklist,
+a guide for choosing a technique, and a reference to all 12 techniques with links to
+each lab.
 
 ## Run a file in VS Code
 
