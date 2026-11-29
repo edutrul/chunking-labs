@@ -4,6 +4,12 @@ A **chunk** is a piece of a larger text. Each numbered Python file contains a sm
 sample, instructions, and a way to check your work. Read the sample, run the starter,
 make a prediction, then try the task. Lines marked `TODO` are yours to complete.
 
+## PDF reference
+
+[Chunking for RAG with Chonkie](docs/chunking-for-rag-with-chonkie.pdf) follows a
+library question through retrieval and includes a four-line Chonkie example,
+a retrieval checklist, and a reference to all 12 techniques.
+
 ## Run a file in VS Code
 
 Open this folder in VS Code. In the Command Palette, use **Python: Select Interpreter**
