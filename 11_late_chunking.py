@@ -1,4 +1,16 @@
-"""Compare embeddings with and without the surrounding document."""
+"""Compare chunk embeddings produced with and without the surrounding document.
+
+LateChunker first embeds the full document's tokens with a transformer
+model, so each token's vector reflects its context, then pools the token
+vectors that fall inside each chunk's boundaries. This differs from
+embedding each chunk's text in isolation, which never sees the rest of the
+document.
+
+This two-sentence, two-paragraph sample lets you compare both approaches
+directly. The TODO at the bottom asks you to re-embed just the second
+chunk's text alone and compare its vector to the one produced with the full
+document present.
+"""
 
 from importlib.util import find_spec
 

@@ -1,4 +1,15 @@
-"""First exercise: see where fixed-size chunks split a short text."""
+"""Split a short passage into fixed-size chunks using Chonkie's TokenChunker.
+
+TokenChunker's character tokenizer counts every character, including spaces
+and punctuation, as one token. This is a learning simplification; real
+language model tokenizers group characters differently. chunk_overlap=0
+means each chunk starts exactly where the previous one ended, so a split can
+land in the middle of a word.
+
+For this sample (181 characters total), try these sizes and compare the output:
+  60  -> four chunks: three full chunks of 60 characters and a final chunk of 1.
+  100 -> two chunks: 100 characters, then the remaining 81.
+"""
 
 from chonkie import TokenChunker
 
@@ -8,8 +19,6 @@ text = (
     "Small chunks contain less context. Large chunks contain more context."
 )
 
-# The character tokenizer counts each character, including spaces, as one token.
-# This is a learning simplification. Language models use different tokenizers.
 chunk_size = 60
 chunker = TokenChunker(tokenizer="character", chunk_size=chunk_size, chunk_overlap=0)
 chunks = chunker(text)
@@ -23,7 +32,6 @@ for number, chunk in enumerate(chunks, start=1):
     print(repr(chunk.text))
     print()
 
-# Task: predict what will change, then try chunk_size = 100 and compare the runs.
 assert "".join(chunk.text for chunk in chunks) == text
 assert all(0 < chunk.token_count <= chunk_size for chunk in chunks)
 assert all(chunk.token_count == chunk_size for chunk in chunks[:-1])

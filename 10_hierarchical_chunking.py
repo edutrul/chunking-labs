@@ -1,4 +1,15 @@
-"""Store broad parent chunks and link each smaller child chunk to its parent."""
+"""Store broad parent chunks and link each smaller child chunk to its parent.
+
+Hierarchical chunking keeps two levels at once: a large parent chunk that
+holds context, and smaller child chunks, indexed and searched directly, that
+each carry a reference back to their parent. Here, every paragraph is a
+parent identified by parent_id, and SentenceChunker will produce two child
+sentences per paragraph.
+
+The TODO asks you to call sentence_chunker on each parent's paragraph and
+store every resulting sentence as a dictionary with "parent_id" and "text"
+keys, so a child's full paragraph can be recovered through its parent_id.
+"""
 
 from chonkie import SentenceChunker
 

@@ -1,4 +1,14 @@
-"""Reuse some text from the previous window using Chonkie."""
+"""Slide a fixed-size window over text, reusing part of the previous window.
+
+TokenChunker's chunk_overlap controls how many characters a window repeats
+from the one before it: each window advances chunk_size - overlap
+characters, so a bigger overlap moves the window a shorter distance.
+
+For this 12-character sample, try an overlap of 2 and compare the output:
+  0 -> three windows of 4, each starting right where the last one ended.
+  2 -> five windows of 4, each advancing only 2 characters: ABCD, CDEF,
+       EFGH, GHIJ, IJKL.
+"""
 
 from chonkie import TokenChunker
 
@@ -15,7 +25,6 @@ chunks = chunker(text)
 for chunk in chunks:
     print(f"Start {chunk.start_index} | {chunk.text}")
 
-# Task: try an overlap of two characters. Predict how far each window moves.
 if overlap == 2:
     for previous, current in zip(chunks, chunks[1:]):
         assert previous.text[-overlap:] == current.text[:overlap]

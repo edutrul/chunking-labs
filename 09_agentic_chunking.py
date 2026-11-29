@@ -1,4 +1,13 @@
-"""Practice a decide, run, inspect, and retry loop with two Chonkie tools."""
+"""Practice a decide, run, inspect, and retry loop with two Chonkie tools.
+
+Agentic chunking treats chunking as a sequence of tool calls guided by
+feedback, rather than one fixed method. Here, choose_next_tool stands in for
+that decision step: it looks at the previous tool and the longest chunk
+produced so far, then picks the next action from "sentence", "fixed", or
+"accept". The TODO asks you to make it switch to the fixed tool when the
+sentence tool leaves a chunk longer than size_limit, instead of accepting
+right away.
+"""
 
 from chonkie import SentenceChunker, TokenChunker
 

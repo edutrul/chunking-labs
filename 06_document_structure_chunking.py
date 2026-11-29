@@ -1,4 +1,13 @@
-"""Use level-two Markdown headings as chunk boundaries and metadata."""
+"""Split a Markdown document into sections at its "##" headings.
+
+Document-structure chunking uses the document's own markup as the boundary,
+not a character count or a model. Each "## " line starts a new section; the
+heading becomes that chunk's metadata, and every line until the next
+heading (including any blank lines) becomes its body.
+
+The TODO below asks you to implement split_sections so it returns one
+dictionary per heading, each with "heading" and "text" keys.
+"""
 
 document = """## Watering
 Water the soil before it dries out.

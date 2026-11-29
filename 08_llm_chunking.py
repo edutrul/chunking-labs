@@ -1,4 +1,16 @@
-"""Compare a recursive baseline with boundaries proposed by an LLM."""
+"""Compare a RecursiveChunker baseline with LLM-proposed chunk boundaries.
+
+SlumberChunker asks a language model (a "genie") to judge where one chunk
+should end and the next begin, instead of relying on a fixed rule. It still
+respects candidate_size and chunk_size as limits on how far it looks and how
+large a chunk may grow, but the model decides the actual split point.
+
+This sample changes topic twice, from basil to trains to baking. Without
+--live, the script falls back to the same RecursiveChunker baseline as
+lab 5. Run `.venv/bin/python 08_llm_chunking.py --live` with OPENAI_API_KEY
+and CHUNKING_LABS_LLM_MODEL set to compare its boundaries against the
+baseline's.
+"""
 
 import os
 import sys
@@ -41,7 +53,6 @@ chunks = chunker(text)
 for chunk in chunks:
     print(f"End at {chunk.end_index} | {chunk.text!r}")
 
-# Task: compare the baseline and live output. Look for the two topic changes.
 assert "".join(chunk.text for chunk in chunks) == text
 assert all(0 < chunk.token_count <= chunk_size for chunk in chunks)
 print("Check passed. The chunks preserve the source and fit the size limit.")

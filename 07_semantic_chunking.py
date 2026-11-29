@@ -1,4 +1,16 @@
-"""Group nearby sentences using an embedding model."""
+"""Group sentences by meaning using Chonkie's SemanticChunker.
+
+An embedding model turns each sentence into a vector; sentences about
+similar topics produce similar vectors. SemanticChunker compares
+neighboring sentences' vectors and starts a new chunk where the similarity
+drops, instead of at a fixed character count. similarity_window controls
+how many neighboring sentences are averaged together before each
+comparison.
+
+This sample switches topics partway through, from basil to trains. Compare
+the boundaries with similarity_window set to 1 and then to 3, and check
+which setting places a split right at that topic change.
+"""
 
 from importlib.util import find_spec
 
@@ -28,7 +40,6 @@ chunks = chunker(text)
 for number, chunk in enumerate(chunks, start=1):
     print(f"{number}. {chunk.text!r}")
 
-# Task: try a similarity window of 3. Check where the boundary moves.
 boundaries = [chunk.end_index for chunk in chunks[:-1]]
 topic_switch = text.index("Passenger trains")
 assert "".join(chunk.text for chunk in chunks) == text
