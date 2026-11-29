@@ -7,6 +7,12 @@ produced so far, then picks the next action from "sentence", "fixed", or
 "accept". The TODO asks you to make it switch to the fixed tool when the
 sentence tool leaves a chunk longer than size_limit, instead of accepting
 right away.
+
+The "sentence" tool finds boundaries by scanning for delimiter substrings
+like ". " (verified in chonkie/chunker/sentence.py), so a sentence with no
+such delimiter inside it, like the long one below, cannot be split by it at
+all — only the "fixed" tool, which cuts at an exact character count, can
+bring it under size_limit.
 """
 
 from chonkie import SentenceChunker, TokenChunker

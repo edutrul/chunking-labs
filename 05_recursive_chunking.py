@@ -1,14 +1,20 @@
 """Split text using Chonkie's RecursiveChunker, broad break points first.
 
-RecursiveChunker tries paragraph breaks, then sentence breaks, then word
-breaks, falling back to a finer level only when a piece still exceeds
-chunk_size. It never splits inside a word unless nothing smaller fits.
+Its default rules (verified in chonkie/types/recursive.py) define five
+levels, each tried only when the piece from the level before is still too
+long: paragraph breaks ("\\n\\n", "\\r\\n", "\\n", "\\r"), sentence breaks
+(". ", "! ", "? "), punctuation pauses (quotes, brackets, colons, commas,
+dashes, "...", and similar), word breaks (whitespace), and finally a raw
+character split as a last resort. It never drops to a finer level than it
+needs to.
 
 For this 96-character sample (two sentences, a blank line, two more
 sentences), try these sizes and compare the output:
   56 -> two chunks, split only at the paragraph break (the blank line).
   36 -> four chunks, now also split at sentence boundaries.
   18 -> seven chunks, now also split between words.
+This sample has no quotes, commas, or other pause punctuation, so these
+three runs never reach the punctuation-pause level.
 """
 
 from chonkie import RecursiveChunker

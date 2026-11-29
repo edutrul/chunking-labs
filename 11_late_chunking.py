@@ -1,10 +1,13 @@
 """Compare chunk embeddings produced with and without the surrounding document.
 
-LateChunker first embeds the full document's tokens with a transformer
-model, so each token's vector reflects its context, then pools the token
-vectors that fall inside each chunk's boundaries. This differs from
-embedding each chunk's text in isolation, which never sees the rest of the
-document.
+Verified in chonkie/chunker/late.py: LateChunker is a RecursiveChunker
+subclass, so it decides chunk boundaries with that same
+paragraph/sentence/punctuation/word hierarchy (lab 5) before doing anything
+with embeddings. Only after that does it embed the full document's tokens
+with a transformer model, so each token's vector reflects its context, then
+pool (mean) the token vectors that fall inside each chunk's boundaries.
+This differs from embedding each chunk's text in isolation, which never
+sees the rest of the document.
 
 This two-sentence, two-paragraph sample lets you compare both approaches
 directly. The TODO at the bottom asks you to re-embed just the second

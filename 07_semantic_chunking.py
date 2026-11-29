@@ -1,11 +1,14 @@
 """Group sentences by meaning using Chonkie's SemanticChunker.
 
-An embedding model turns each sentence into a vector; sentences about
-similar topics produce similar vectors. SemanticChunker compares
-neighboring sentences' vectors and starts a new chunk where the similarity
-drops, instead of at a fixed character count. similarity_window controls
-how many neighboring sentences are averaged together before each
-comparison.
+An embedding model turns text into a vector; text about similar topics
+produces similar vectors. Verified in chonkie/chunker/semantic.py, this
+chunker does not just compare each sentence to its immediate neighbor: for
+every sentence, it embeds a window of similarity_window sentences ending
+just before it, embeds that next sentence on its own, and compares the two
+vectors. That produces one similarity score per sentence position. It then
+smooths that whole curve (a Savitzky-Golay filter) and splits at the dips
+(local minima) that pass threshold, instead of at a fixed character count
+or the single lowest-similarity point.
 
 This sample switches topics partway through, from basil to trains. Compare
 the boundaries with similarity_window set to 1 and then to 3, and check

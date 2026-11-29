@@ -2,7 +2,9 @@
 
 TokenChunker's chunk_overlap controls how many characters a window repeats
 from the one before it: each window advances chunk_size - overlap
-characters, so a bigger overlap moves the window a shorter distance.
+characters (verified in chonkie/chunker/token.py:
+range(0, len(tokens), chunk_size - chunk_overlap)), so a bigger overlap
+moves the window a shorter distance.
 
 For this 12-character sample, try an overlap of 2 and compare the output:
   0 -> three windows of 4, each starting right where the last one ended.

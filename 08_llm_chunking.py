@@ -1,9 +1,13 @@
 """Compare a RecursiveChunker baseline with LLM-proposed chunk boundaries.
 
-SlumberChunker asks a language model (a "genie") to judge where one chunk
-should end and the next begin, instead of relying on a fixed rule. It still
-respects candidate_size and chunk_size as limits on how far it looks and how
-large a chunk may grow, but the model decides the actual split point.
+Verified in chonkie/chunker/slumber.py: SlumberChunker first recursively
+splits the text into small candidate passages, each under candidate_size
+tokens, using the same paragraph/sentence/punctuation/word hierarchy as
+RecursiveChunker (lab 5). It then groups up to chunk_size tokens worth of
+those candidates into one block of context, sends that block to a language
+model (a "genie"), and asks it to return the index of the first passage
+where the topic shifts. That index becomes the next chunk boundary, so the
+model decides the actual split point rather than a fixed rule.
 
 This sample changes topic twice, from basil to trains to baking. Without
 --live, the script falls back to the same RecursiveChunker baseline as

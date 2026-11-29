@@ -1,7 +1,8 @@
 """Split a short passage into fixed-size chunks using Chonkie's TokenChunker.
 
 TokenChunker's character tokenizer counts every character, including spaces
-and punctuation, as one token. This is a learning simplification; real
+and punctuation, as one token: its tokenize() just returns list(text)
+(verified in chonkie/tokenizer.py). This is a learning simplification; real
 language model tokenizers group characters differently. chunk_overlap=0
 means each chunk starts exactly where the previous one ended, so a split can
 land in the middle of a word.
