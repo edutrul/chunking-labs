@@ -12,6 +12,12 @@ chunkers compared on the same text, the settings that matter, a retrieval checkl
 a guide for choosing a technique, and a reference to all 12 techniques with links to
 each lab.
 
+## Chunker class hierarchy
+
+[Class diagram](docs/chunker-class-diagram.md) shows how every Chonkie chunker
+shares `BaseChunker`'s `__call__`/`chunk_batch` dispatch, with each subclass
+supplying its own `chunk()`.
+
 ## Run a file in VS Code
 
 Open this folder in VS Code. In the Command Palette, use **Python: Select Interpreter**
