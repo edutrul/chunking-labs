@@ -1,0 +1,53 @@
+"""Practice a decide, run, inspect, and retry loop with two Chonkie tools."""
+
+from chonkie import SentenceChunker, TokenChunker
+
+size_limit = 32
+samples = [
+    "The garden gate is open. The roses are in bloom.",
+    "The librarian opens the wooden library door before breakfast.",
+]
+tools = {
+    "sentence": SentenceChunker(tokenizer="character", chunk_size=size_limit),
+    "fixed": TokenChunker(tokenizer="character", chunk_size=size_limit),
+}
+
+
+def choose_next_tool(previous_tool, longest_chunk):
+    """A Python stand-in for the decision a model could make from tool feedback."""
+    if previous_tool is None:
+        return "sentence"
+
+    # TODO: after the sentence tool, choose the fixed tool if a chunk is too long.
+    return "accept"
+
+
+def chunk_with_feedback(text):
+    chunks = []
+    history = []
+    previous_tool = None
+    longest_chunk = 0
+
+    # Allow an initial attempt, one retry, and a final acceptance decision.
+    for _ in range(3):
+        action = choose_next_tool(previous_tool, longest_chunk)
+        if action == "accept":
+            return chunks, history
+
+        chunks = tools[action](text)
+        longest_chunk = max(chunk.token_count for chunk in chunks)
+        history.append(action)
+        previous_tool = action
+        print(f"{action} tool | longest chunk: {longest_chunk} characters")
+
+    raise RuntimeError("The decision loop ran out of attempts.")
+
+
+for text, expected_history in zip(samples, [["sentence"], ["sentence", "fixed"]]):
+    print(f"Input: {text}")
+    chunks, history = chunk_with_feedback(text)
+    assert "".join(chunk.text for chunk in chunks) == text
+    if history == expected_history and all(chunk.token_count <= size_limit for chunk in chunks):
+        print("Check passed. The accepted chunks fit the limit.")
+    else:
+        print("Try again. The long sentence should trigger a tool change before acceptance.")
