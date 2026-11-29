@@ -178,3 +178,25 @@ and a check against the source.
 - **Check.** The script checks the count, sentence IDs, and format. Confirm by eye
   that each fact follows from its cited sentence and that all source facts are
   covered. [Dense X Retrieval paper](https://arxiv.org/abs/2312.06648)
+
+## Going deeper
+
+The numbered labs above are fixed, since they're the ones the PDF reference walks
+through. [indepth/](indepth/) is a separate, un-numbered sandbox for practicing
+further: one file per lab that uses a Chonkie chunker directly, each exposing
+*every* constructor knob for that chunker as a named variable instead of just the
+one or two the matching lab demonstrates. Change a knob, rerun, compare.
+
+- [indepth/01_token_chunking.py](indepth/01_token_chunking.py) — every `TokenChunker` knob
+- [indepth/02_sentence_chunking.py](indepth/02_sentence_chunking.py) — every `SentenceChunker` knob
+- [indepth/04_sliding_window_chunking.py](indepth/04_sliding_window_chunking.py) — `TokenChunker` as a sliding window
+- [indepth/05_recursive_chunking.py](indepth/05_recursive_chunking.py) — every `RecursiveChunker` knob, including custom `rules`
+- [indepth/07_semantic_chunking.py](indepth/07_semantic_chunking.py) — every `SemanticChunker` knob
+- [indepth/08_llm_chunking.py](indepth/08_llm_chunking.py) — every `SlumberChunker` knob (`--live`) and its `RecursiveChunker` baseline
+- [indepth/09_agentic_chunking.py](indepth/09_agentic_chunking.py) — the `SentenceChunker`/`TokenChunker` tools in isolation from the decision loop
+- [indepth/10_hierarchical_chunking.py](indepth/10_hierarchical_chunking.py) — every `SentenceChunker` knob inside the parent/child split
+- [indepth/11_late_chunking.py](indepth/11_late_chunking.py) — every `LateChunker` knob
+
+Labs 3, 6, and 12 use plain Python instead of a Chonkie chunker class, so there's
+no constructor to explore further — they aren't included here. [00_basic_chunking.py](00_basic_chunking.py)
+already serves this same purpose for `SentenceChunker` and isn't duplicated either.
